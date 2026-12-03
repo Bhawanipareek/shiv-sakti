@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/styles.css" />
@@ -137,10 +137,11 @@
 
     <section class="section section-white">
       <div class="container">
-        <div class="section-header-block">
-          <p class="section-label">PHOTO GALLERY</p>
-          <h2 class="section-heading">Inside Our Manufacturing Facility</h2>
-          <div class="heading-rule" aria-hidden="true"></div>
+        <div class="section-header-row">
+          <div class="section-header-block">
+            <p class="section-kicker">PHOTO GALLERY</p>
+            <h2 class="section-heading">Inside Our Manufacturing Facility</h2>
+          </div>
         </div>
 
         <!-- Category Filters -->
@@ -152,145 +153,121 @@
           <button type="button" class="filter-btn" data-filter="components">Machinery &amp; Parts</button>
         </div>
 
-        <div class="gallery-grid">
-          <button type="button" class="gallery-card reveal" data-filter-group="plants" aria-label="View Twin Raymond Mill Plant in lightbox">
-            <img src="images/hero-plant.jpg" alt="Twin Raymond Mill plant installation with cyclone separators" loading="lazy" />
-            <div class="gallery-overlay" aria-hidden="true"></div>
-            <span class="gallery-zoom" aria-hidden="true">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
-            </span>
+        <div class="gallery-showcase-grid">
+          <button type="button" class="gallery-card gallery-featured" data-filter-group="plants" aria-label="View Twin Raymond Mill Plant in lightbox">
+            <div class="gallery-thumb">
+              <img src="images/hero-plant.jpg" alt="Twin Raymond Mill plant installation with cyclone separators" loading="lazy" />
+            </div>
             <div class="gallery-caption">
               <span class="gallery-cat">Raymond Mill Plant</span>
               <h3>Twin Raymond Mill Installation</h3>
             </div>
           </button>
 
-          <button type="button" class="gallery-card reveal" data-filter-group="plants" aria-label="View Raymond Mill with Cyclone & Bag Collector in lightbox">
-            <img src="images/raymond-mill-real.jpg" alt="Raymond Mill with blower, cyclone separator and dust collector" loading="lazy" />
-            <div class="gallery-overlay" aria-hidden="true"></div>
-            <span class="gallery-zoom" aria-hidden="true">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
-            </span>
+          <button type="button" class="gallery-card" data-filter-group="plants" aria-label="View Raymond Mill with Cyclone & Bag Collector in lightbox">
+            <div class="gallery-thumb">
+              <img src="images/raymond-mill-real.jpg" alt="Raymond Mill with blower, cyclone separator and dust collector" loading="lazy" />
+            </div>
             <div class="gallery-caption">
               <span class="gallery-cat">Raymond Mill</span>
               <h3>Raymond Mill &amp; Bag Filter</h3>
             </div>
           </button>
 
-          <button type="button" class="gallery-card reveal" data-filter-group="plants" aria-label="View Raymond Mill Ducting & Cyclone in lightbox">
-            <img src="images/raymond-mill-vertical.jpg" alt="Raymond Mill cyclone and blower ducting setup" loading="lazy" />
-            <div class="gallery-overlay" aria-hidden="true"></div>
-            <span class="gallery-zoom" aria-hidden="true">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
-            </span>
+          <button type="button" class="gallery-card" data-filter-group="plants" aria-label="View Raymond Mill Ducting & Cyclone in lightbox">
+            <div class="gallery-thumb">
+              <img src="images/raymond-mill-vertical.jpg" alt="Raymond Mill cyclone and blower ducting setup" loading="lazy" />
+            </div>
             <div class="gallery-caption">
               <span class="gallery-cat">Raymond Mill</span>
               <h3>Cyclone &amp; Blower Assembly</h3>
             </div>
           </button>
 
-          <button type="button" class="gallery-card reveal" data-filter-group="crushers" aria-label="View Jaw Crusher at Shiv Shakti Workshop in lightbox">
-            <img src="images/jaw-crusher-board.jpg" alt="Jaw Crusher in front of Shiv Shakti Engineering Works signboard" loading="lazy" />
-            <div class="gallery-overlay" aria-hidden="true"></div>
-            <span class="gallery-zoom" aria-hidden="true">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
-            </span>
+          <button type="button" class="gallery-card" data-filter-group="crushers" aria-label="View Jaw Crusher at Shiv Shakti Workshop in lightbox">
+            <div class="gallery-thumb">
+              <img src="images/jaw-crusher-board.jpg" alt="Jaw Crusher in front of Shiv Shakti Engineering Works signboard" loading="lazy" />
+            </div>
             <div class="gallery-caption">
               <span class="gallery-cat">Jaw Crusher</span>
               <h3>Jaw Crusher at Our Workshop</h3>
             </div>
           </button>
 
-          <button type="button" class="gallery-card reveal" data-filter-group="crushers" aria-label="View Heavy-Duty Jaw Crusher Front View in lightbox">
-            <img src="images/jaw-crusher-front.jpg" alt="Heavy-duty Jaw Crusher front view" loading="lazy" />
-            <div class="gallery-overlay" aria-hidden="true"></div>
-            <span class="gallery-zoom" aria-hidden="true">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
-            </span>
+          <button type="button" class="gallery-card" data-filter-group="crushers" aria-label="View Heavy-Duty Jaw Crusher Front View in lightbox">
+            <div class="gallery-thumb">
+              <img src="images/jaw-crusher-front.jpg" alt="Heavy-duty Jaw Crusher front view" loading="lazy" />
+            </div>
             <div class="gallery-caption">
               <span class="gallery-cat">Jaw Crusher</span>
               <h3>Jaw Crusher Front Assembly</h3>
             </div>
           </button>
 
-          <button type="button" class="gallery-card reveal" data-filter-group="crushers" aria-label="View Jaw Crusher Flywheel & Frame in lightbox">
-            <img src="images/jaw-crusher-side.jpg" alt="Jaw Crusher flywheel and tension rod side view" loading="lazy" />
-            <div class="gallery-overlay" aria-hidden="true"></div>
-            <span class="gallery-zoom" aria-hidden="true">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
-            </span>
+          <button type="button" class="gallery-card" data-filter-group="crushers" aria-label="View Jaw Crusher Flywheel & Frame in lightbox">
+            <div class="gallery-thumb">
+              <img src="images/jaw-crusher-side.jpg" alt="Jaw Crusher flywheel and tension rod side view" loading="lazy" />
+            </div>
             <div class="gallery-caption">
               <span class="gallery-cat">Jaw Crusher</span>
               <h3>Flywheel &amp; Tension Assembly</h3>
             </div>
           </button>
 
-          <button type="button" class="gallery-card reveal" data-filter-group="workshop" aria-label="View Welding & Structural Fabrication in lightbox">
-            <img src="images/workshop-fabrication.jpg" alt="Welding heavy crusher frame in Shiv Shakti workshop" loading="lazy" />
-            <div class="gallery-overlay" aria-hidden="true"></div>
-            <span class="gallery-zoom" aria-hidden="true">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
-            </span>
+          <button type="button" class="gallery-card" data-filter-group="workshop" aria-label="View Welding & Structural Fabrication in lightbox">
+            <div class="gallery-thumb">
+              <img src="images/workshop-fabrication.jpg" alt="Welding heavy crusher frame in Shiv Shakti workshop" loading="lazy" />
+            </div>
             <div class="gallery-caption">
               <span class="gallery-cat">Manufacturing Workshop</span>
               <h3>Structural Frame Welding</h3>
             </div>
           </button>
 
-          <button type="button" class="gallery-card reveal" data-filter-group="workshop" aria-label="View Steel Plate Cutting & Fabrication in lightbox">
-            <img src="images/workshop-gas-cutting.jpg" alt="Steel plate cutting and crusher body fabrication" loading="lazy" />
-            <div class="gallery-overlay" aria-hidden="true"></div>
-            <span class="gallery-zoom" aria-hidden="true">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
-            </span>
+          <button type="button" class="gallery-card" data-filter-group="workshop" aria-label="View Steel Plate Cutting & Fabrication in lightbox">
+            <div class="gallery-thumb">
+              <img src="images/workshop-gas-cutting.jpg" alt="Steel plate cutting and crusher body fabrication" loading="lazy" />
+            </div>
             <div class="gallery-caption">
               <span class="gallery-cat">Manufacturing Workshop</span>
               <h3>Heavy Plate Fabrication</h3>
             </div>
           </button>
 
-          <button type="button" class="gallery-card reveal" data-filter-group="components" aria-label="View Raymond Mill Roller Assemblies in lightbox">
-            <img src="images/roller-assembly.jpg" alt="Four heavy-duty roller assemblies" loading="lazy" />
-            <div class="gallery-overlay" aria-hidden="true"></div>
-            <span class="gallery-zoom" aria-hidden="true">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
-            </span>
+          <button type="button" class="gallery-card" data-filter-group="components" aria-label="View Raymond Mill Roller Assemblies in lightbox">
+            <div class="gallery-thumb">
+              <img src="images/roller-assembly.jpg" alt="Four heavy-duty roller assemblies" loading="lazy" />
+            </div>
             <div class="gallery-caption">
               <span class="gallery-cat">Machinery Components</span>
               <h3>Roller Assemblies</h3>
             </div>
           </button>
 
-          <button type="button" class="gallery-card reveal" data-filter-group="components" aria-label="View Precision Machined Roller Shafts in lightbox">
-            <img src="images/roller-shafts.jpg" alt="Precision machined steel roller shafts" loading="lazy" />
-            <div class="gallery-overlay" aria-hidden="true"></div>
-            <span class="gallery-zoom" aria-hidden="true">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
-            </span>
+          <button type="button" class="gallery-card" data-filter-group="components" aria-label="View Precision Machined Roller Shafts in lightbox">
+            <div class="gallery-thumb">
+              <img src="images/roller-shafts.jpg" alt="Precision machined steel roller shafts" loading="lazy" />
+            </div>
             <div class="gallery-caption">
               <span class="gallery-cat">Machinery Components</span>
               <h3>Machined Roller Shafts</h3>
             </div>
           </button>
 
-          <button type="button" class="gallery-card reveal" data-filter-group="components" aria-label="View Fabricated Mill Body Housing in lightbox">
-            <img src="images/mill-body.jpg" alt="Fabricated Raymond Mill body housing" loading="lazy" />
-            <div class="gallery-overlay" aria-hidden="true"></div>
-            <span class="gallery-zoom" aria-hidden="true">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
-            </span>
+          <button type="button" class="gallery-card" data-filter-group="components" aria-label="View Fabricated Mill Body Housing in lightbox">
+            <div class="gallery-thumb">
+              <img src="images/mill-body.jpg" alt="Fabricated Raymond Mill body housing" loading="lazy" />
+            </div>
             <div class="gallery-caption">
               <span class="gallery-cat">Machinery Components</span>
               <h3>Raymond Mill Body</h3>
             </div>
           </button>
 
-          <button type="button" class="gallery-card reveal" data-filter-group="components" aria-label="View Industrial Blower Unit in lightbox">
-            <img src="images/blower-unit.jpg" alt="Fabricated industrial blower unit" loading="lazy" />
-            <div class="gallery-overlay" aria-hidden="true"></div>
-            <span class="gallery-zoom" aria-hidden="true">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
-            </span>
+          <button type="button" class="gallery-card" data-filter-group="components" aria-label="View Industrial Blower Unit in lightbox">
+            <div class="gallery-thumb">
+              <img src="images/blower-unit.jpg" alt="Fabricated industrial blower unit" loading="lazy" />
+            </div>
             <div class="gallery-caption">
               <span class="gallery-cat">Machinery Components</span>
               <h3>Industrial Blower Unit</h3>

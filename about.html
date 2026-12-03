@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/styles.css" />
@@ -144,23 +144,24 @@
     <!-- Main About Section -->
     <section class="section section-white">
       <div class="container about-grid">
-        <div class="about-media reveal">
-          <div class="about-frame">
-            <span class="corner-accent corner-tl" aria-hidden="true"></span>
-            <div class="about-img-wrap">
+        <div class="about-media">
+          <figure class="figure-frame" style="margin: 0;">
+            <div class="figure-img-wrap">
               <img
                 src="images/jaw-crusher-board.jpg"
                 alt="Shiv Shakti Engineering Works workshop and manufactured Jaw Crusher"
               />
             </div>
-            <span class="corner-accent corner-br" aria-hidden="true"></span>
-          </div>
+            <figcaption class="figure-caption">
+              <span>WORKSHOP FLOOR</span>
+              <span>RIICO Industries Area, Rajgarh</span>
+            </figcaption>
+          </figure>
         </div>
 
-        <div class="about-content reveal">
-          <p class="section-label">ABOUT SHIV SHAKTI</p>
+        <div class="about-content">
+          <p class="section-kicker">ABOUT SHIV SHAKTI</p>
           <h2 class="section-heading">Your Trusted Partner in Industrial Engineering</h2>
-          <div class="heading-rule" aria-hidden="true"></div>
 
           <p class="section-body">
             Shiv Shakti Engineering Works is an industrial machinery manufacturing
@@ -178,33 +179,18 @@
             classifiers, and blowers.
           </p>
 
-          <div class="about-highlights">
-            <div class="highlight-card">
-              <div class="highlight-icons">
-                <svg class="icon icon-md icon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
-                </svg>
-              </div>
-              <h3>Industrial Machinery Manufacturing</h3>
+          <div class="editorial-ledger">
+            <div class="ledger-row">
+              <span class="ledger-num">01</span>
+              <span class="ledger-title">Industrial Machinery Manufacturing</span>
             </div>
-
-            <div class="highlight-card">
-              <div class="highlight-icons">
-                <svg class="icon icon-md icon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                </svg>
-              </div>
-              <h3>Practical Engineering Solutions</h3>
+            <div class="ledger-row">
+              <span class="ledger-num">02</span>
+              <span class="ledger-title">Practical Engineering Solutions</span>
             </div>
-
-            <div class="highlight-card">
-              <div class="highlight-icons">
-                <svg class="icon icon-md icon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                </svg>
-              </div>
-              <h3>Customer-Focused Approach</h3>
+            <div class="ledger-row">
+              <span class="ledger-num">03</span>
+              <span class="ledger-title">Customer-Focused Approach</span>
             </div>
           </div>
 
@@ -219,40 +205,50 @@
     <!-- Workshop Fabrication Showcase -->
     <section class="section section-light border-y">
       <div class="container">
-        <div class="section-header-block">
-          <p class="section-label">OUR WORKSHOP</p>
-          <h2 class="section-heading">Fabrication &amp; Assembly in Rajgarh, Alwar</h2>
-          <div class="heading-rule" aria-hidden="true"></div>
+        <div class="section-header-row">
+          <div class="section-header-block">
+            <p class="section-kicker">OUR WORKSHOP</p>
+            <h2 class="section-heading">Fabrication &amp; Assembly in Rajgarh, Alwar</h2>
+          </div>
         </div>
 
         <div class="components-grid">
-          <article class="product-card reveal">
+          <article class="product-card">
             <div class="product-img-wrap">
               <img src="images/workshop-fabrication.jpg" alt="Welding and heavy steel frame fabrication at Shiv Shakti Engineering Works" loading="lazy" />
             </div>
             <div class="product-body">
-              <h3 class="product-title">Heavy Frame Fabrication</h3>
-              <p class="product-desc">In-house fabrication and welding of structural crusher and mill bodies.</p>
+              <div>
+                <span class="product-meta">01 · FABRICATION</span>
+                <h3 class="product-title">Heavy Frame Fabrication</h3>
+                <p class="product-desc">In-house fabrication and welding of structural crusher and mill bodies.</p>
+              </div>
             </div>
           </article>
 
-          <article class="product-card reveal">
+          <article class="product-card">
             <div class="product-img-wrap">
               <img src="images/workshop-gas-cutting.jpg" alt="Steel plate cutting and crusher body preparation" loading="lazy" />
             </div>
             <div class="product-body">
-              <h3 class="product-title">Steel Plate Processing</h3>
-              <p class="product-desc">Precision cutting and assembly of heavy-duty machinery housings.</p>
+              <div>
+                <span class="product-meta">02 · PLATE WORK</span>
+                <h3 class="product-title">Steel Plate Processing</h3>
+                <p class="product-desc">Precision cutting and assembly of heavy-duty machinery housings.</p>
+              </div>
             </div>
           </article>
 
-          <article class="product-card reveal">
+          <article class="product-card">
             <div class="product-img-wrap">
               <img src="images/roller-assembly.jpg" alt="Machined roller assemblies in workshop" loading="lazy" />
             </div>
             <div class="product-body">
-              <h3 class="product-title">Component Assembly</h3>
-              <p class="product-desc">Machined shafts, roller assemblies, cyclones, and blower housings.</p>
+              <div>
+                <span class="product-meta">03 · SUB-ASSEMBLIES</span>
+                <h3 class="product-title">Component Assembly</h3>
+                <p class="product-desc">Machined shafts, roller assemblies, cyclones, and blower housings.</p>
+              </div>
             </div>
           </article>
         </div>
@@ -261,36 +257,37 @@
 
     <!-- Why Choose Us -->
     <section class="section section-navy">
-      <div class="navy-grid-overlay" aria-hidden="true"></div>
-      <div class="container relative-z">
-        <div class="section-header-block">
-          <p class="section-label section-label-yellow">ENGINEERING VALUES</p>
+      <div class="container why-layout">
+        <div class="why-intro">
+          <p class="section-kicker section-kicker-yellow">ENGINEERING VALUES</p>
           <h2 class="section-heading section-heading-white">Why Choose Shiv Shakti Engineering Works?</h2>
-          <div class="heading-rule" aria-hidden="true"></div>
         </div>
 
-        <div class="features-grid">
-          <div class="feature-card reveal">
-            <div class="feature-icon-box">
-              <svg class="icon icon-lg icon-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="features-matrix">
+          <div class="feature-cell">
+            <div class="feature-cell-top">
+              <span class="feature-num">01</span>
+              <svg class="icon icon-md icon-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
               </svg>
             </div>
             <h3>Industrial Manufacturing Expertise</h3>
             <p>Focused fabrication and assembly of Raymond Mills, Jaw Crushers, Three Roll Machines, and Electric Vibrators.</p>
           </div>
-          <div class="feature-card reveal">
-            <div class="feature-icon-box">
-              <svg class="icon icon-lg icon-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <div class="feature-cell">
+            <div class="feature-cell-top">
+              <span class="feature-num">02</span>
+              <svg class="icon icon-md icon-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
               </svg>
             </div>
             <h3>Practical Engineering Solutions</h3>
             <p>Machinery built with straightforward mechanical layouts suited for demanding industrial processing lines.</p>
           </div>
-          <div class="feature-card reveal">
-            <div class="feature-icon-box">
-              <svg class="icon icon-lg icon-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <div class="feature-cell">
+            <div class="feature-cell-top">
+              <span class="feature-num">03</span>
+              <svg class="icon icon-md icon-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
               </svg>
@@ -298,9 +295,10 @@
             <h3>Customer-Focused Approach</h3>
             <p>Direct communication with our engineering team to align machine configurations with operational needs.</p>
           </div>
-          <div class="feature-card reveal">
-            <div class="feature-icon-box">
-              <svg class="icon icon-lg icon-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <div class="feature-cell">
+            <div class="feature-cell-top">
+              <span class="feature-num">04</span>
+              <svg class="icon icon-md icon-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
                 <circle cx="12" cy="10" r="3" />
               </svg>

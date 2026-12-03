@@ -9,8 +9,6 @@
   // Backend Enquiry Endpoint Configuration
   // Set your live backend / email-forwarding endpoint URL below (e.g. Formspree,
   // internal REST API, or webhook). Leave empty ("") if no backend is connected.
-  // When empty, the form will NOT pretend a message was sent and will instead
-  // guide the user to send via WhatsApp or direct phone call.
   // =========================================================================
   var ENQUIRY_API_ENDPOINT = "";
   var WHATSAPP_NUMBER = "919079834397";
@@ -34,11 +32,7 @@
     window.addEventListener(
       "scroll",
       function () {
-        if (window.scrollY > 12) {
-          siteHeader.classList.add("scrolled");
-        } else {
-          siteHeader.classList.remove("scrolled");
-        }
+        siteHeader.classList.toggle("scrolled", window.scrollY > 12);
       },
       { passive: true }
     );
@@ -124,14 +118,12 @@
     }
   }
 
-  // Read ?product= query parameter on page load (for contact.html)
   var urlParams = new URLSearchParams(window.location.search);
   var queryProduct = urlParams.get("product");
   if (queryProduct) {
     updateProductSelection(queryProduct, true);
   }
 
-  // Handle "Enquire Now" buttons: scroll to #contact if present on page, else go to contact.html?product=...
   document.querySelectorAll(".enquire-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var productName = btn.getAttribute("data-product");
@@ -471,32 +463,6 @@
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
-    });
-  }
-
-  // -------------------------------------------------------------------------
-  // 6. Scroll Reveal Observer
-  // -------------------------------------------------------------------------
-  var revealElements = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && revealElements.length > 0) {
-    var observer = new IntersectionObserver(
-      function (entries, obs) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    revealElements.forEach(function (el) {
-      observer.observe(el);
-    });
-  } else {
-    revealElements.forEach(function (el) {
-      el.classList.add("is-visible");
     });
   }
 })();

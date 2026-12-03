@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/styles.css" />
@@ -139,9 +139,8 @@
       <div class="container">
         <div class="section-header-row">
           <div class="section-header-block">
-            <p class="section-label">CAPABILITIES &amp; SUPPORT</p>
+            <p class="section-kicker">CAPABILITIES &amp; SUPPORT</p>
             <h2 class="section-heading">What We Deliver</h2>
-            <div class="heading-rule" aria-hidden="true"></div>
           </div>
 
           <a href="contact.html" class="btn btn-yellow">
@@ -152,11 +151,11 @@
           </a>
         </div>
 
-        <div class="services-grid">
-          <article class="service-card reveal">
-            <div class="service-top-bar" aria-hidden="true"></div>
-            <div class="service-icon-box">
-              <svg class="icon icon-lg icon-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="services-columns">
+          <article class="service-col">
+            <div class="service-col-header">
+              <span class="service-col-num">01</span>
+              <svg class="icon icon-md icon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" />
                 <path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
                 <path d="M12 2v2" /><path d="M12 22v-2" /><path d="M2 12h2" /><path d="M20 12h2" />
@@ -169,10 +168,10 @@
             </p>
           </article>
 
-          <article class="service-card reveal">
-            <div class="service-top-bar" aria-hidden="true"></div>
-            <div class="service-icon-box">
-              <svg class="icon icon-lg icon-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <article class="service-col">
+            <div class="service-col-header">
+              <span class="service-col-num">02</span>
+              <svg class="icon icon-md icon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
                 <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
                 <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
@@ -185,10 +184,10 @@
             </p>
           </article>
 
-          <article class="service-card reveal">
-            <div class="service-top-bar" aria-hidden="true"></div>
-            <div class="service-icon-box">
-              <svg class="icon icon-lg icon-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <article class="service-col">
+            <div class="service-col-header">
+              <span class="service-col-num">03</span>
+              <svg class="icon icon-md icon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="21" x2="14" y1="4" y2="4" /><line x1="10" x2="3" y1="4" y2="4" />
                 <line x1="21" x2="12" y1="12" y2="12" /><line x1="8" x2="3" y1="12" y2="12" />
                 <line x1="21" x2="16" y1="20" y2="20" /><line x1="12" x2="3" y1="20" y2="20" />
@@ -207,40 +206,50 @@
     <!-- Plant & Machinery Application Visuals -->
     <section class="section section-white">
       <div class="container">
-        <div class="section-header-block">
-          <p class="section-label">INDUSTRIAL APPLICATIONS</p>
-          <h2 class="section-heading">Machinery Built for Plant Operations</h2>
-          <div class="heading-rule" aria-hidden="true"></div>
+        <div class="section-header-row">
+          <div class="section-header-block">
+            <p class="section-kicker">INDUSTRIAL APPLICATIONS</p>
+            <h2 class="section-heading">Machinery Built for Plant Operations</h2>
+          </div>
         </div>
 
         <div class="components-grid">
-          <article class="product-card reveal">
+          <article class="product-card">
             <div class="product-img-wrap">
               <img src="images/hero-plant.jpg" alt="Twin Raymond Mill Plant installation" loading="lazy" />
             </div>
             <div class="product-body">
-              <h3 class="product-title">Complete Grinding Plant Setups</h3>
-              <p class="product-desc">Raymond Mills integrated with cyclones, air classifiers, blowers, and dust collectors.</p>
+              <div>
+                <span class="product-meta">01 · PLANT SETUP</span>
+                <h3 class="product-title">Complete Grinding Plant Setups</h3>
+                <p class="product-desc">Raymond Mills integrated with cyclones, air classifiers, blowers, and dust collectors.</p>
+              </div>
             </div>
           </article>
 
-          <article class="product-card reveal">
+          <article class="product-card">
             <div class="product-img-wrap">
               <img src="images/jaw-crusher-real.jpg" alt="Jaw Crusher ready for industrial deployment" loading="lazy" />
             </div>
             <div class="product-body">
-              <h3 class="product-title">Crushing Equipment</h3>
-              <p class="product-desc">Heavy-duty Jaw Crushers built for demanding industrial crushing requirements.</p>
+              <div>
+                <span class="product-meta">02 · CRUSHING</span>
+                <h3 class="product-title">Crushing Equipment</h3>
+                <p class="product-desc">Heavy-duty Jaw Crushers built for demanding industrial crushing requirements.</p>
+              </div>
             </div>
           </article>
 
-          <article class="product-card reveal">
+          <article class="product-card">
             <div class="product-img-wrap">
               <img src="images/workshop-gas-cutting.jpg" alt="Custom fabrication in Shiv Shakti workshop" loading="lazy" />
             </div>
             <div class="product-body">
-              <h3 class="product-title">Custom Fabrication &amp; Fitment</h3>
-              <p class="product-desc">Direct fabrication support from our workshop in RIICO Industries Area, Rajgarh.</p>
+              <div>
+                <span class="product-meta">03 · FABRICATION</span>
+                <h3 class="product-title">Custom Fabrication &amp; Fitment</h3>
+                <p class="product-desc">Direct fabrication support from our workshop in RIICO Industries Area, Rajgarh.</p>
+              </div>
             </div>
           </article>
         </div>
