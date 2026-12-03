@@ -1057,6 +1057,50 @@ p {
   transform: scale(1.05);
 }
 
+.product-blueprint-box {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background-color: var(--navy);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--white);
+  text-align: center;
+  overflow: hidden;
+}
+
+.product-blueprint-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 184, 46, 0.45);
+  background-color: rgba(23, 105, 170, 0.28);
+  color: var(--yellow);
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-blueprint-icon {
+  transform: scale(1.06);
+}
+
+.product-blueprint-note {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
 .product-tag {
   position: absolute;
   top: 12px;
