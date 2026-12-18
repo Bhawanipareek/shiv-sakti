@@ -11,7 +11,7 @@
   // internal REST API, or webhook). Leave empty ("") if no backend is connected.
   // =========================================================================
   var ENQUIRY_API_ENDPOINT = "";
-  var WHATSAPP_NUMBER = "919079834397";
+  var WHATSAPP_NUMBER = "919887410615";
 
   function buildWhatsAppUrl(productName, customMessage) {
     var text =
@@ -425,7 +425,7 @@
             '<a class="status-btn status-btn-navy" href="' +
             whatsappUrl +
             '" target="_blank" rel="noopener noreferrer">Send These Details via WhatsApp</a>' +
-            '<a class="status-btn status-btn-white" href="tel:+919079834397">Call 9079834397</a>' +
+            '<a class="status-btn status-btn-white" href="tel:+919887410615">Call 9887410615</a>' +
             "</div>"
         );
         return;
@@ -448,7 +448,7 @@
           "<p>Thank you. Your enquiry has been submitted and our team will get back to you shortly.</p>"
         );
         enquiryForm.reset();
-        updateProductSelection("Raymond Mill", false);
+        updateProductSelection("Raymond Mill 4 Roller Mill", false);
       } catch (err) {
         showStatus(
           "error",
@@ -457,7 +457,7 @@
             '<a class="status-btn status-btn-navy" href="' +
             whatsappUrl +
             '" target="_blank" rel="noopener noreferrer">Send These Details via WhatsApp</a>' +
-            '<a class="status-btn status-btn-white" href="tel:+919079834397">Call 9079834397</a>' +
+            '<a class="status-btn status-btn-white" href="tel:+919887410615">Call 9887410615</a>' +
             "</div>"
         );
       } finally {

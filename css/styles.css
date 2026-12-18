@@ -274,7 +274,7 @@ p {
   opacity: 0.35;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .top-bar-inner {
     flex-direction: row;
     align-items: center;
