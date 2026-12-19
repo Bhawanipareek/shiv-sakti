@@ -1,27 +1,70 @@
 <?php
 /**
- * Email configuration for Shiv Shakti Engineering Works enquiry form.
- *
- * Set RECIPIENT_EMAIL to the email address where enquiries should arrive.
- * Leave SMTP_ENABLED = false on standard Linux/cPanel PHP hosting where PHP
- * mail() works out of the box, OR set SMTP_ENABLED = true with your SMTP
- * credentials (for example Gmail App Password, Hostinger, or Zoho SMTP).
+ * Email configuration loader for Shiv Shakti Engineering Works.
+ * Reads credentials safely from the .env file in the project root.
  */
 
+if (!function_exists('load_dotenv_file')) {
+    function load_dotenv_file(string $path): array
+    {
+        if (!is_readable($path)) {
+            return [];
+        }
+
+        $vars = [];
+        $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if (!is_array($lines)) {
+            return [];
+        }
+
+        foreach ($lines as $rawLine) {
+            $line = trim($rawLine);
+            if ($line === '' || strpos($line, '#') === 0 || strpos($line, '=') === false) {
+                continue;
+            }
+
+            [$key, $val] = explode('=', $line, 2);
+            $key = trim($key);
+            if ($key === '') {
+                continue;
+            }
+
+            $val = trim($val);
+            $len = strlen($val);
+
+            // Preserve characters like '$' and ';' inside quoted values verbatim.
+            if ($len >= 2 && (($val[0] === "'" && $val[$len - 1] === "'") || ($val[0] === '"' && $val[$len - 1] === '"'))) {
+                $val = substr($val, 1, -1);
+            }
+
+            $vars[$key] = $val;
+        }
+
+        return $vars;
+    }
+}
+
+$env = load_dotenv_file(__DIR__ . '/.env');
+
+$envVal = static function (string $key, string $default = '') use ($env): string {
+    if (array_key_exists($key, $env)) {
+        return $env[$key];
+    }
+    $serverVal = getenv($key);
+    return $serverVal !== false ? (string) $serverVal : $default;
+};
+
+$mailDriver = strtolower($envVal('MAIL_DRIVER', 'smtp'));
+
 return [
-    // Target email address to receive website enquiries (e.g. "info@yourdomain.com")
-    'recipient_email' => '',
-    'recipient_name'  => 'Shiv Shakti Engineering Works',
-
-    // "From" address shown on outgoing emails (use an address on your own domain on shared hosting)
-    'from_email'      => '',
-    'from_name'       => 'Shiv Shakti Website Enquiry',
-
-    // Mail transport: false = PHP mail(), true = direct authenticated SMTP
-    'smtp_enabled'    => false,
-    'smtp_host'       => '',       // e.g. "smtp.gmail.com" or "smtp.hostinger.com"
-    'smtp_port'       => 465,      // 465 for SSL ("ssl"), 587 for STARTTLS ("tls")
-    'smtp_encryption' => 'ssl',    // "ssl" or "tls"
-    'smtp_username'   => '',
-    'smtp_password'   => '',
+    'recipient_email' => $envVal('RECIPIENT_EMAIL', ''),
+    'recipient_name'  => $envVal('RECIPIENT_NAME', 'Shiv Shakti Engineering Works'),
+    'from_email'      => $envVal('FROM_EMAIL', ''),
+    'from_name'       => $envVal('FROM_NAME', 'Shiv Shakti Engineering Works'),
+    'smtp_enabled'    => ($mailDriver === 'smtp'),
+    'smtp_host'       => $envVal('SMTP_HOST', 'smtp.hostinger.com'),
+    'smtp_port'       => (int) $envVal('SMTP_PORT', '465'),
+    'smtp_encryption' => strtolower($envVal('SMTP_ENCRYPTION', 'ssl')),
+    'smtp_username'   => $envVal('SMTP_USER', ''),
+    'smtp_password'   => $envVal('SMTP_PASS', ''),
 ];
