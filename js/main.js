@@ -6,11 +6,10 @@
   "use strict";
 
   // =========================================================================
-  // Backend Enquiry Endpoint Configuration
-  // Set your live backend / email-forwarding endpoint URL below (e.g. Formspree,
-  // internal REST API, or webhook). Leave empty ("") if no backend is connected.
+  // Backend Enquiry Endpoint Configuration (PHP Mailer)
+  // Set your recipient email and optional SMTP settings in mail-config.php.
   // =========================================================================
-  var ENQUIRY_API_ENDPOINT = "";
+  var ENQUIRY_API_ENDPOINT = "send-enquiry.php";
   var WHATSAPP_NUMBER = "919887410615";
 
   function buildWhatsAppUrl(productName, customMessage) {
@@ -326,6 +325,15 @@
     });
   }
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function showStatus(type, htmlContent) {
     if (!formStatus) return;
     formStatus.className = "form-status form-status-" + type;
@@ -417,21 +425,12 @@
 
       var whatsappUrl = buildWhatsAppFallbackFromForm(payload);
 
-      if (!ENQUIRY_API_ENDPOINT) {
-        showStatus(
-          "warning",
-          "<p><strong>Backend endpoint not configured:</strong> Set <code>ENQUIRY_API_ENDPOINT</code> in <code>js/main.js</code> to connect your server or email service. Your enquiry has not been submitted automatically — please send it directly via WhatsApp or call us now.</p>" +
-            '<div class="status-actions">' +
-            '<a class="status-btn status-btn-navy" href="' +
-            whatsappUrl +
-            '" target="_blank" rel="noopener noreferrer">Send These Details via WhatsApp</a>' +
-            '<a class="status-btn status-btn-white" href="tel:+919887410615">Call 9887410615</a>' +
-            "</div>"
-        );
-        return;
-      }
+      var submitLabel = submitBtn ? submitBtn.querySelector("span") : null;
+      var originalBtnText = submitLabel ? submitLabel.textContent : "";
 
       if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = "Sending Enquiry...";
+
       try {
         var response = await fetch(ENQUIRY_API_ENDPOINT, {
           method: "POST",
@@ -439,13 +438,46 @@
           body: JSON.stringify(payload)
         });
 
-        if (!response.ok) {
-          throw new Error("Server returned HTTP " + response.status);
+        var result = null;
+        try {
+          result = await response.json();
+        } catch (parseErr) {
+          result = null;
+        }
+
+        if (!response.ok || !result || !result.ok) {
+          var isNotConfigured = result && result.code === "MAIL_NOT_CONFIGURED";
+          var statusType = isNotConfigured ? "warning" : "error";
+          var detailText =
+            result && result.message
+              ? escapeHtml(result.message)
+              : "Email delivery service is unavailable on this server (HTTP " +
+                response.status +
+                ").";
+
+          showStatus(
+            statusType,
+            "<p>" +
+              detailText +
+              " Please send your details directly via WhatsApp or call us now.</p>" +
+              '<div class="status-actions">' +
+              '<a class="status-btn status-btn-navy" href="' +
+              whatsappUrl +
+              '" target="_blank" rel="noopener noreferrer">Send These Details via WhatsApp</a>' +
+              '<a class="status-btn status-btn-white" href="tel:+919887410615">Call 9887410615</a>' +
+              "</div>"
+          );
+          return;
         }
 
         showStatus(
           "success",
-          "<p>Thank you. Your enquiry has been submitted and our team will get back to you shortly.</p>"
+          "<p>" +
+            escapeHtml(
+              result.message ||
+                "Thank you. Your enquiry has been emailed and our team will get back to you shortly."
+            ) +
+            "</p>"
         );
         enquiryForm.reset();
         updateProductSelection("Raymond Mill 4 Roller Mill", false);
@@ -462,6 +494,7 @@
         );
       } finally {
         if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = originalBtnText;
       }
     });
   }
