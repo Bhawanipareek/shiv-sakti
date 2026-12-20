@@ -6,11 +6,13 @@
   "use strict";
 
   // =========================================================================
-  // Backend Enquiry Endpoint Configuration (PHP Mailer)
-  // Set your recipient email and optional SMTP settings in mail-config.php.
+  // Static HTML Form & API Integration Configuration
+  // Leave ENQUIRY_API_ENDPOINT empty ("") for pure HTML/JS dispatch via
+  // WhatsApp / Email app, or set a JSON endpoint URL (e.g. Formspree/API).
   // =========================================================================
-  var ENQUIRY_API_ENDPOINT = "send-enquiry.php";
+  var ENQUIRY_API_ENDPOINT = "";
   var WHATSAPP_NUMBER = "919887410615";
+  var CONTACT_EMAIL = "info@shivshaktiengineeringwork.in";
 
   function buildWhatsAppUrl(productName, customMessage) {
     var text =
@@ -21,6 +23,31 @@
           "."
         : "Hello Shiv Shakti Engineering Works, I would like to enquire about your industrial machinery.");
     return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+  }
+
+  function buildMailtoUrl(data) {
+    var subject = "New Machinery Enquiry: " + data.product + " — " + data.fullName;
+    var lines = [
+      "Hello Shiv Shakti Engineering Works,",
+      "",
+      "Product of Interest: " + data.product,
+      "Full Name: " + data.fullName,
+      "Mobile Number: " + data.mobile,
+      data.email ? "Email Address: " + data.email : null,
+      "",
+      "Message:",
+      data.message
+    ].filter(function (line) {
+      return line !== null;
+    });
+    return (
+      "mailto:" +
+      CONTACT_EMAIL +
+      "?subject=" +
+      encodeURIComponent(subject) +
+      "&body=" +
+      encodeURIComponent(lines.join("\n"))
+    );
   }
 
   // -------------------------------------------------------------------------
@@ -424,6 +451,24 @@
       };
 
       var whatsappUrl = buildWhatsAppFallbackFromForm(payload);
+      var mailtoUrl = buildMailtoUrl(payload);
+
+      if (!ENQUIRY_API_ENDPOINT) {
+        showStatus(
+          "warning",
+          "<p><strong>No automatic mail server connected on static HTML:</strong> Your enquiry has not been submitted automatically — click below to send these details directly via WhatsApp, your email app, or call us now.</p>" +
+            '<div class="status-actions">' +
+            '<a class="status-btn status-btn-navy" href="' +
+            whatsappUrl +
+            '" target="_blank" rel="noopener noreferrer">Send These Details via WhatsApp</a>' +
+            '<a class="status-btn status-btn-white" href="' +
+            mailtoUrl +
+            '">Send via Email App</a>' +
+            '<a class="status-btn status-btn-white" href="tel:+919887410615">Call 9887410615</a>' +
+            "</div>"
+        );
+        return;
+      }
 
       var submitLabel = submitBtn ? submitBtn.querySelector("span") : null;
       var originalBtnText = submitLabel ? submitLabel.textContent : "";
@@ -445,25 +490,24 @@
           result = null;
         }
 
-        if (!response.ok || !result || !result.ok) {
-          var isNotConfigured = result && result.code === "MAIL_NOT_CONFIGURED";
-          var statusType = isNotConfigured ? "warning" : "error";
+        if (!response.ok || (result && result.ok === false)) {
           var detailText =
             result && result.message
               ? escapeHtml(result.message)
-              : "Email delivery service is unavailable on this server (HTTP " +
-                response.status +
-                ").";
+              : "Server returned HTTP " + response.status + ".";
 
           showStatus(
-            statusType,
+            "error",
             "<p>" +
               detailText +
-              " Please send your details directly via WhatsApp or call us now.</p>" +
+              " Please send your details directly via WhatsApp, email app, or call us now.</p>" +
               '<div class="status-actions">' +
               '<a class="status-btn status-btn-navy" href="' +
               whatsappUrl +
               '" target="_blank" rel="noopener noreferrer">Send These Details via WhatsApp</a>' +
+              '<a class="status-btn status-btn-white" href="' +
+              mailtoUrl +
+              '">Send via Email App</a>' +
               '<a class="status-btn status-btn-white" href="tel:+919887410615">Call 9887410615</a>' +
               "</div>"
           );
@@ -474,8 +518,8 @@
           "success",
           "<p>" +
             escapeHtml(
-              result.message ||
-                "Thank you. Your enquiry has been emailed and our team will get back to you shortly."
+              (result && result.message) ||
+                "Thank you. Your enquiry has been submitted and our team will get back to you shortly."
             ) +
             "</p>"
         );
@@ -484,11 +528,14 @@
       } catch (err) {
         showStatus(
           "error",
-          "<p>Unable to submit enquiry right now. Please send your details directly via WhatsApp or call us.</p>" +
+          "<p>Unable to submit enquiry right now. Please send your details directly via WhatsApp, email app, or call us.</p>" +
             '<div class="status-actions">' +
             '<a class="status-btn status-btn-navy" href="' +
             whatsappUrl +
             '" target="_blank" rel="noopener noreferrer">Send These Details via WhatsApp</a>' +
+            '<a class="status-btn status-btn-white" href="' +
+            mailtoUrl +
+            '">Send via Email App</a>' +
             '<a class="status-btn status-btn-white" href="tel:+919887410615">Call 9887410615</a>' +
             "</div>"
         );

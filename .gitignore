@@ -1,4 +1,0 @@
-# Sensitive local environment credentials (NEVER commit .env)
-.env
-.env.*
-!.env.example
