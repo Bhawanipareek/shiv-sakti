@@ -9,7 +9,7 @@
   // Google Apps Script Web App Integration
   // =========================================================================
   var ENQUIRY_API_ENDPOINT =
-    "https://script.google.com/macros/s/AKfycbzoVYz37CvC9iq44XffYFPQ87PUc8lzcPK9hMJ1ixC2nfkj90_sFCR_0PfVsajdVoAd/exec";
+    "https://script.google.com/macros/s/AKfycbzaGCURC5fyVKNMCMLAwplznbcbIKtlXXauQnFO3PpbzXXOvxR5qnuTnSrtXa78ljAR/exec";
   var WHATSAPP_NUMBER = "919887410615";
 
   function buildWhatsAppUrl(productName, customMessage) {
